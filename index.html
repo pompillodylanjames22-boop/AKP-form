@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKRHO Form No. 002-B - Official Membership Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 10px;
+            color: #111;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            border-top: 6px solid #800000;
+            border-radius: 4px;
+        }
+
+        /* Top Toolbar */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .btn-primary { background: #800000; color: #fff; }
+        .btn-secondary { background: #e0e0e0; color: #333; }
+        .btn-dark { background: #222; color: #fff; }
+        .btn-success { background: #198754; color: #fff; }
+        .btn-danger { background: #dc3545; color: #fff; }
+        .btn-sm { padding: 4px 8px; font-size: 11px; margin-right: 4px; }
+
+        /* Header */
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            border-bottom: 3px double #800000;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+            border: 2px solid #800000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 9px;
+            color: #800000;
+            background: #fff8e7;
+        }
+
+        .header-text h1 { margin: 0; font-size: 19px; color: #800000; }
+        .header-text .subtitle { margin: 2px 0; font-size: 11px; font-style: italic; }
+        .header-text .council { margin: 2px 0; font-weight: bold; font-size: 11.5px; }
+        .header-text h2 {
+            margin: 5px 0 0;
+            font-size: 12.5px;
+            background: #800000;
+            color: #ffd700;
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+
+        /* Step Progress Indicator */
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .step-tab {
+            flex: 1;
+            text-align: center;
+            padding: 8px 4px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #666;
+            border-right: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .step-tab:last-child { border-right: none; }
+        .step-tab.active {
+            background: #800000;
+            color: #ffd700;
+        }
+
+        /* Page Sections */
+        .form-page { display: none; }
+        .form-page.active { display: block; }
+
+        .section-title {
+            background-color: #800000;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 6px 10px;
+            margin: 14px 0 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .sub-header {
+            font-weight: bold;
+            font-size: 11px;
+            color: #800000;
+            margin: 12px 0 6px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 2px;
+        }
+
+        /* Grids */
+        .grid-2, .grid-3, .grid-4, .grid-3-edu {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: end;
+        }
+
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-3-edu { grid-template-columns: 3fr 1fr; }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .field-group label {
+            font-size: 10px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            height: 36px;
+            padding: 6px 8px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #800000;
+            background-color: #fffdf7;
+        }
+
+        .checkbox-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            min-height: 36px;
+            font-size: 12px;
+        }
+
+        .checkbox-inline label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* Clean Position Grid (Fixes overlapping checkboxes) */
+        .position-box {
+            border: 1px solid #999;
+            border-radius: 4px;
+            padding: 12px;
+            background: #fafafa;
+            margin-top: 10px;
+        }
+
+        .position-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .position-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .position-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        /* Declaration & Signatures */
+        .declaration-box {
+            margin-top: 12px;
+            border: 1px solid #999;
+            padding: 12px;
+            font-size: 11.5px;
+            line-height: 1.5;
+            border-radius: 4px;
+        }
+
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 18px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .sig-block {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .sig-line-input {
+            border: none !important;
+            border-bottom: 1.5px solid #000 !important;
+            border-radius: 0 !important;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .photo-box {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            border: 1.5px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            overflow: hidden;
+            background: #fafafa;
+        }
+
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .sig-pad-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #signaturePad {
+            border: 1.5px solid #000;
+            background: #fff;
+            cursor: crosshair;
+        }
+
+        /* Page Navigation Buttons */
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+        }
+
+        .page-nav button {
+            padding: 12px 20px;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        /* Saved Records Panel */
+        .saved-panel {
+            background: #f8f9fa;
+            border: 2px solid #800000;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .saved-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .search-bar-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 2;
+            min-width: 180px;
+            height: 34px !important;
+            padding: 5px 10px !important;
+            font-size: 12.5px !important;
+        }
+
+        .filter-select {
+            flex: 1;
+            min-width: 130px;
+            height: 34px !important;
+            padding: 5px 8px !important;
+            font-size: 12px !important;
+        }
+
+        .table-responsive { overflow-x: auto; }
+        .records-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            background: #fff;
+        }
+        .records-table th, .records-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        .records-table th { background: #800000; color: #fff; }
+
+        .form-footer {
+            margin-top: 15px;
+            border-top: 2px solid #800000;
+            padding-top: 8px;
+        }
+        .motto {
+            text-align: center;
+            font-style: italic;
+            font-weight: bold;
+            color: #800000;
+            margin: 0 0 8px;
+            font-size: 12.5px;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+        .inline-input {
+            width: 130px !important;
+            height: 26px !important;
+            border: none !important;
+            border-bottom: 1px solid #000 !important;
+            border-radius: 0 !important;
+        }
+
+        /* Mobile Responsive Adjustments */
+        @media screen and (max-width: 768px) {
+            .grid-4, .grid-3, .grid-3-edu, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .position-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .signature-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            .sig-block { width: 100%; }
+        }
+
+        @media screen and (max-width: 420px) {
+            .position-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print All Pages Together */
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; border-top: none; max-width: 100%; padding: 0; }
+            .no-print, .step-indicator, .page-nav { display: none !important; }
+            .form-page { display: block !important; page-break-inside: avoid; }
+            .grid-2 { grid-template-columns: 1fr 1fr !important; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr) !important; }
+            .grid-4 { grid-template-columns: repeat(4, 1fr) !important; }
+            .grid-3-edu { grid-template-columns: 3fr 1fr !important; }
+            .position-grid { grid-template-columns: repeat(3, 1fr) !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TOP ACTION TOOLBAR -->
+        <div class="no-print toolbar">
+            <button type="button" onclick="toggleSavedList()" class="btn-dark">
+                📁 Saved (<span id="savedCount">0</span>)
+            </button>
+            <div style="display:flex; gap:6px;">
+                <button type="button" onclick="resetForm()" class="btn-secondary">New Form</button>
+                <button type="button" onclick="window.print()" class="btn-primary">🖨️ Print / PDF</button>
+            </div>
+        </div>
+
+        <!-- SAVED RECORDS PANEL -->
+        <div id="savedPanel" class="no-print saved-panel" style="display:none;">
+            <div class="saved-header">
+                <h3 style="margin:0; color:#800000; font-size:15px;">Saved Membership Records</h3>
+                <div>
+                    <button type="button" onclick="exportToCSV()" class="btn-success btn-sm">📊 Export CSV</button>
+                    <button type="button" onclick="toggleSavedList()" class="btn-secondary btn-sm">Close</button>
+                </div>
+            </div>
+
+            <!-- SEARCH & AREA FILTER -->
+            <div class="search-bar-row">
+                <input
+                    type="text"
+                    id="searchMemberInput"
+                    class="search-input"
+                    placeholder="🔍 Search name, chapter, mobile, giftname..."
+                    oninput="updateSavedTable()"
+                >
+                <select id="filterAreaSelect" class="filter-select" onchange="updateSavedTable()">
+                    <option value="">All Areas</option>
+                    <option value="LUZON">LUZON</option>
+                    <option value="VISAYAS">VISAYAS</option>
+                    <option value="MINDANAO">MINDANAO</option>
+                </select>
+                <button type="button" onclick="clearSearchFilters()" class="btn-secondary btn-sm">Clear</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Full Name</th>
+                            <th>Chapter</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="savedTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- HEADER -->
+        <header class="form-header">
+            <div class="logo-placeholder">AKRHO<br>1973</div>
+            <div class="header-text">
+                <h1>ALPHA KAPPA RHO</h1>
+                <p class="subtitle">International Humanitarian Service Fraternity and Sorority</p>
+                <p class="council">National Council</p>
+                <h2>Form No. 002-B: OFFICIAL MEMBERSHIP FORM</h2>
+            </div>
+            <div class="logo-placeholder">NATIONAL<br>COUNCIL</div>
+        </header>
+
+        <!-- PAGE NAVIGATION TABS -->
+        <div class="no-print step-indicator">
+            <div class="step-tab active" id="tab1" onclick="goToPage(1)">Page 1: Personal</div>
+            <div class="step-tab" id="tab2" onclick="goToPage(2)">Page 2: Edu & Family</div>
+            <div class="step-tab" id="tab3" onclick="goToPage(3)">Page 3: Membership</div>
+        </div>
+
+        <form id="membershipForm" novalidate>
+            <input type="hidden" name="recordId" id="recordId">
+
+            <!-- ==========================================
+                 PAGE 1: AREA & PERSONAL INFORMATION
+                 ========================================== -->
+            <div class="form-page active" id="page1">
+                <div class="grid-3">
+                    <div class="field-group">
+                        <label>Please Select your Area:</label>
+                        <div class="checkbox-inline">
+                            <label><input type="radio" name="area" value="LUZON"> LUZON</label>
+                            <label><input type="radio" name="area" value="VISAYAS"> VISAYAS</label>
+                            <label><input type="radio" name="area" value="MINDANAO"> MINDANAO</label>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>REGION:</label>
+                        <input type="text" name="region" placeholder="e.g. Region V">
+                    </div>
+                    <div class="field-group">
+                        <label>DATE FILED:</label>
+                        <input type="date" name="dateFiled" id="dateFiled">
+                    </div>
+                </div>
+
+                <div class="section-title">PERSONAL INFORMATION</div>
+                
+                <div class="grid-4">
+                    <div class="field-group"><label>LAST NAME</label><input type="text" name="lastName"></div>
+                    <div class="field-group"><label>FIRST NAME</label><input type="text" name="firstName"></div>
+                    <div class="field-group"><label>MIDDLE NAME</label><input type="text" name="middleName"></div>
+                    <div class="field-group"><label>SUFFIX</label><input type="text" name="suffix" placeholder="Jr., Sr., III"></div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="field-group"><label>RM/FLR. UNIT NO & BLDG NAME</label><input type="text" name="unitBldg"></div>
+                    <div class="field-group"><label>HOUSE & LOT / BLOCK NUMBER</label><input type="text" name="houseLot"></div>
+                    <div class="field-group"><label>STREET NAME</label><input type="text" name="street"></div>
+                    <div class="field-group"><label>SUBDIVISION</label><input type="text" name="subdivision"></div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="field-group"><label>BARANGAY / DISTRICT</label><input type="text" name="barangay"></div>
+                    <div class="field-group"><label>CITY / MUNICIPALITY</label><input type="text" name="city"></div>
+                    <div class="field-group"><label>PROVINCE</label><input type="text" name="province"></div>
+                    <div class="field-group"><label>ZIP CODE</label><input type="text" name="zipCode"></div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="field-group"><label>TELEPHONE NUMBER</label><input type="tel" name="telNo"></div>
+                    <div class="field-group"><label>MOBILE / CELLPHONE NUMBER</label><input type="tel" name="mobileNo"></div>
+                    <div class="field-group"><label>EMAIL ADDRESS</label><input type="email" name="email"></div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="field-group"><label>RELIGION</label><input type="text" name="religion"></div>
+                    <div class="field-group"><label>CITIZENSHIP</label><input type="text" name="citizenship" value="Filipino"></div>
+                    <div class="field-group">
+                        <label>CIVIL STATUS</label>
+                        <select name="civilStatus">
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Widowed">Widowed</option>
+                            <option value="Separated">Separated</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>GENDER</label>
+                        <div class="checkbox-inline">
+                            <label><input type="radio" name="gender" value="Male"> Male</label>
+                            <label><input type="radio" name="gender" value="Female"> Female</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="field-group"><label>BIRTHDATE</label><input type="date" name="birthdate"></div>
+                    <div class="field-group"><label>BIRTHPLACE</label><input type="text" name="birthplace"></div>
+                    <div class="field-group"><label>HEIGHT (FT)</label><input type="text" name="height" placeholder="e.g. 5'7"></div>
+                    <div class="field-group"><label>WEIGHT (KG)</label><input type="number" name="weight" placeholder="e.g. 65"></div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label>BLOOD TYPE</label>
+                        <div class="checkbox-inline">
+                            <label><input type="radio" name="bloodType" value="AB+"> AB+</label>
+                            <label><input type="radio" name="bloodType" value="AB-"> AB-</label>
+                            <label><input type="radio" name="bloodType" value="B+"> B+</label>
+                            <label><input type="radio" name="bloodType" value="B-"> B-</label>
+                            <label><input type="radio" name="bloodType" value="A+"> A+</label>
+                            <label><input type="radio" name="bloodType" value="A-"> A-</label>
+                            <label><input type="radio" name="bloodType" value="O+"> O+</label>
+                            <label><input type="radio" name="bloodType" value="O-"> O-</label>
+                        </div>
+                    </div>
+                    <div class="field-group"><label>SKILLS</label><input type="text" name="skills"></div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="field-group"><label>SSS No.</label><input type="text" name="sssNo"></div>
+                    <div class="field-group"><label>TIN No.</label><input type="text" name="tinNo"></div>
+                    <div class="field-group"><label>Pag-IBIG No.</label><input type="text" name="pagibigNo"></div>
+                </div>
+
+                <div class="page-nav">
+                    <button type="submit" class="btn-success">💾 Save Draft / Info</button>
+                    <button type="button" onclick="goToPage(2)" class="btn-primary">Next: Education & Family ➡</button>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 PAGE 2: EDUCATION, FAMILY & EMPLOYMENT
+                 ========================================== -->
+            <div class="form-page" id="page2">
+                <div class="section-title">EDUCATIONAL ATTAINMENT</div>
+
+                <div class="grid-3-edu">
+                    <div class="field-group"><label>PRIMARY SCHOOL (ELEMENTARY)</label><input type="text" name="elemSchool"></div>
+                    <div class="field-group"><label>YEAR GRADUATED</label><input type="text" name="elemYear"></div>
+                </div>
+
+                <div class="grid-3-edu">
+                    <div class="field-group"><label>SECONDARY SCHOOL (HIGH SCHOOL)</label><input type="text" name="hsSchool"></div>
+                    <div class="field-group"><label>YEAR GRADUATED</label><input type="text" name="hsYear"></div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="field-group"><label>TERTIARY SCHOOL (COLLEGE)</label><input type="text" name="collegeSchool"></div>
+                    <div class="field-group"><label>COURSE</label><input type="text" name="collegeCourse"></div>
+                    <div class="field-group"><label>YEAR GRADUATED</label><input type="text" name="collegeYear"></div>
+                </div>
+
+                <div class="grid-3-edu">
+                    <div class="field-group"><label>VOCATIONAL TRADE COURSE</label><input type="text" name="vocationalCourse"></div>
+                    <div class="field-group"><label>YEAR GRADUATED</label><input type="text" name="vocationalYear"></div>
+                </div>
+
+                <div class="grid-3-edu">
+                    <div class="field-group"><label>GRADUATE STUDIES</label><input type="text" name="gradStudies"></div>
+                    <div class="field-group"><label>YEAR GRADUATED</label><input type="text" name="gradYear"></div>
+                </div>
+
+                <div class="field-group" style="margin-bottom:10px;">
+                    <label>OTHER ACHIEVEMENTS</label>
+                    <input type="text" name="otherAchievements">
+                </div>
+
+                <div class="section-title">FAMILY BACKGROUND & EMERGENCY CONTACT</div>
+
+                <div class="grid-4">
+                    <div class="field-group"><label>SPOUSE LAST NAME</label><input type="text" name="spouseLast"></div>
+                    <div class="field-group"><label>SPOUSE FIRST NAME</label><input type="text" name="spouseFirst"></div>
+                    <div class="field-group"><label>SPOUSE MIDDLE NAME</label><input type="text" name="spouseMiddle"></div>
+                    <div class="field-group"><label>SUFFIX</label><input type="text" name="spouseSuffix"></div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="field-group"><label>FATHER'S LAST NAME</label><input type="text" name="fatherLast"></div>
+                    <div class="field-group"><label>FATHER'S FIRST NAME</label><input type="text" name="fatherFirst"></div>
+                    <div class="field-group"><label>FATHER'S MIDDLE NAME</label><input type="text" name="fatherMiddle"></div>
+                    <div class="field-group"><label>SUFFIX</label><input type="text" name="fatherSuffix"></div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="field-group"><label>MOTHER'S LAST NAME (MAIDEN)</label><input type="text" name="motherLast"></div>
+                    <div class="field-group"><label>MOTHER'S FIRST NAME</label><input type="text" name="motherFirst"></div>
+                    <div class="field-group"><label>MOTHER'S MIDDLE NAME</label><input type="text" name="motherMiddle"></div>
+                    <div class="field-group"><label>SUFFIX</label><input type="text" name="motherSuffix"></div>
+                </div>
+
+                <div class="sub-header">CONTACT PERSON IN CASE OF EMERGENCY</div>
+                <div class="grid-4">
+                    <div class="field-group"><label>LAST NAME</label><input type="text" name="emergLast"></div>
+                    <div class="field-group"><label>FIRST NAME</label><input type="text" name="emergFirst"></div>
+                    <div class="field-group"><label>MIDDLE NAME</label><input type="text" name="emergMiddle"></div>
+                    <div class="field-group"><label>SUFFIX</label><input type="text" name="emergSuffix"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="field-group"><label>MOBILE NUMBER</label><input type="tel" name="emergMobile"></div>
+                    <div class="field-group"><label>ADDRESS</label><input type="text" name="emergAddress"></div>
+                </div>
+
+                <div class="section-title">EMPLOYMENT DETAILS</div>
+                <div class="grid-4">
+                    <div class="field-group"><label>EMPLOYER'S NAME</label><input type="text" name="employerName"></div>
+                    <div class="field-group"><label>EMPLOYMENT STATUS</label><input type="text" name="empStatus" placeholder="Regular / Contractual / Student"></div>
+                    <div class="field-group"><label>NATURE OF BUSINESS</label><input type="text" name="natureBusiness"></div>
+                    <div class="field-group"><label>DESIGNATION</label><input type="text" name="designation"></div>
+                </div>
+
+                <div class="page-nav">
+                    <button type="button" onclick="goToPage(1)" class="btn-secondary">⬅ Previous</button>
+                    <button type="submit" class="btn-success">💾 Save Draft / Info</button>
+                    <button type="button" onclick="goToPage(3)" class="btn-primary">Next: Membership Info ➡</button>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 PAGE 3: MEMBERSHIP INFORMATION & SIGNATURE
+                 ========================================== -->
+            <div class="form-page" id="page3">
+                <div class="section-title">MEMBERSHIP INFORMATION</div>
+                
+                <div class="sub-header">YOUR MOTHER CHAPTER ORIGIN</div>
+                <div class="grid-2">
+                    <div class="field-group"><label>Mother Chapter Country:</label><input type="text" name="mcCountry" value="Philippines"></div>
+                    <div class="field-group"><label>Mother Chapter Province:</label><input type="text" name="mcProvince"></div>
+                    <div class="field-group"><label>Mother Chapter Municipality:</label><input type="text" name="mcMunicipality"></div>
+                    <div class="field-group"><label>Mother Chapter Name:</label><input type="text" name="mcName"></div>
+                </div>
+
+                <div class="sub-header">SURVIVAL & CHAPTER DETAILS</div>
+                <div class="grid-2">
+                    <div class="field-group"><label>DATE SURVIVE</label><input type="date" name="dateSurvive"></div>
+                    <div class="field-group"><label>Name of GS During you Survive</label><input type="text" name="gsSurvive"></div>
+                    <div class="field-group"><label>MASTER INITIATOR</label><input type="text" name="masterInitiator"></div>
+                    <div class="field-group"><label>GOD PARENT</label><input type="text" name="godParent"></div>
+                    <div class="field-group"><label>CHAPTER WELCOMED (Active Chapter)</label><input type="text" name="chapterWelcomed"></div>
+                    <div class="field-group"><label>DATE WELCOMED</label><input type="date" name="dateWelcomed"></div>
+                    <div class="field-group"><label>ROLL NUMBER</label><input type="text" name="rollNumber"></div>
+                    <div class="field-group"><label>ID NO. (to be filled by NC Committee)</label><input type="text" name="idNo" readonly placeholder="NC Committee Use"></div>
+                    <div class="field-group"><label>GIFTNAME</label><input type="text" name="giftName"></div>
+                    <div class="field-group"><label>FORM 003 APPROVAL NO.</label><input type="text" name="form003No"></div>
+                </div>
+
+                <!-- FIXED POSITION SECTION -->
+                <div class="position-box">
+                    <label style="font-size:11px; font-weight:bold; color:#800000;">POSITION (Select applicable):</label>
+                    <div class="position-grid">
+                        <label class="position-item"><input type="checkbox" name="position" value="GRAND SKEPTRON"> GRAND SKEPTRON</label>
+                        <label class="position-item"><input type="checkbox" name="position" value="VICE GRAND SKEPTRON"> VICE GRAND SKEPTRON</label>
+                        <label class="position-item"><input type="checkbox" name="position" value="SECRETARY"> SECRETARY</label>
+                        <label class="position-item"><input type="checkbox" name="position" value="TREASURER"> TREASURER</label>
+                        <label class="position-item"><input type="checkbox" name="position" value="AUDITOR"> AUDITOR</label>
+                        <label class="position-item"><input type="checkbox" name="position" value="SGT @ ARMS"> SGT @ ARMS</label>
+                        <label class="position-item"><input type="checkbox" name="position" value="MEMBER"> MEMBER</label>
+                        <label class="position-item"><input type="checkbox" name="position" value="HONORARY"> HONORARY</label>
+                        <label class="position-item"><input type="checkbox" name="position" value="ORGANIZER"> ORGANIZER</label>
+                    </div>
+                </div>
+
+                <!-- DECLARATION & SIGNATURES -->
+                <div class="declaration-box">
+                    <p>
+                        By Signing below, I confirm that the above information given by me is true and correct. 
+                        I understand that falsifying any information in this document is sufficient for legal action 
+                        and cancellation of my membership. I also signify my agreement to the Constitution and bylaws of 
+                        <strong>ALPHA KAPPA RHO</strong>.
+                    </p>
+
+                    <div class="signature-section">
+                        <div class="sig-block">
+                            <input type="text" name="printedName" class="sig-line-input" placeholder="TYPE FULL PRINTED NAME">
+                            <label style="font-size:10px; font-weight:bold;">Printed Name</label>
+                        </div>
+
+                        <div class="photo-box" onclick="document.getElementById('photoUpload').click()">
+                            <img id="photoPreview" alt="2x2 ID PIC" style="display:none;">
+                            <span id="photoPlaceholder">2 x 2 ID PIC<br><small>(Click to upload)</small></span>
+                            <input type="file" id="photoUpload" accept="image/*" style="display:none;" onchange="previewImage(event)">
+                        </div>
+
+                        <div class="sig-block">
+                            <input type="text" name="chapterGsName" class="sig-line-input" placeholder="CHAPTER G.S. NAME">
+                            <label style="font-size:10px; font-weight:bold;">Chapter G.S Signature over Printed Name</label>
+                        </div>
+
+                        <div class="sig-pad-container">
+                            <canvas id="signaturePad" width="220" height="90"></canvas>
+                            <label style="font-size:9.5px; margin-top:4px;">Place your Signature inside the box</label>
+                            <button type="button" onclick="clearSignature()" class="no-print btn-secondary btn-sm" style="margin-top:4px;">Clear Signature</button>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="form-footer">
+                    <p class="motto">"Alive we shall keep the burning fire of Alpha Kappa Rho"</p>
+                    <div class="footer-meta">
+                        <span>Control No: <input type="text" name="controlNo" class="inline-input"></span>
+                        <span>Rev. 3 1/17/24</span>
+                    </div>
+                </footer>
+
+                <div class="page-nav">
+                    <button type="button" onclick="goToPage(2)" class="btn-secondary">⬅ Previous</button>
+                    <button type="submit" class="btn-success">💾 Save Information</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "akrho_membership_records";
+        let currentPhotoBase64 = "";
+        let fallbackRecords = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setDefaultDate();
+            updateSavedTable();
+        });
+
+        function setDefaultDate() {
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("dateFiled").value = today;
+        }
+
+        // Page Navigation Function
+        function goToPage(pageNumber) {
+            document.querySelectorAll(".form-page").forEach(page => page.classList.remove("active"));
+            document.querySelectorAll(".step-tab").forEach(tab => tab.classList.remove("active"));
+
+            document.getElementById("page" + pageNumber).classList.add("active");
+            document.getElementById("tab" + pageNumber).classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 2x2 Photo Preview
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentPhotoBase64 = e.target.result;
+                const img = document.getElementById("photoPreview");
+                const placeholder = document.getElementById("photoPlaceholder");
+                img.src = currentPhotoBase64;
+                img.style.display = "block";
+                placeholder.style.display = "none";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Signature Pad
+        const canvas = document.getElementById("signaturePad");
+        const ctx = canvas.getContext("2d");
+        let isDrawing = false;
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#000080";
+
+        function getCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            if (e.touches && e.touches.length > 0) {
+                return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+            }
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const pos = getCoordinates(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getCoordinates(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() { isDrawing = false; }
+
+        canvas.addEventListener("mousedown", startDrawing);
+        canvas.addEventListener("mousemove", draw);
+        canvas.addEventListener("mouseup", stopDrawing);
+        canvas.addEventListener("mouseout", stopDrawing);
+        canvas.addEventListener("touchstart", startDrawing, { passive: false });
+        canvas.addEventListener("touchmove", draw, { passive: false });
+        canvas.addEventListener("touchend", stopDrawing);
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function getRecords() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : fallbackRecords;
+            } catch (e) {
+                return fallbackRecords;
+            }
+        }
+
+        function saveRecordsList(list) {
+            fallbackRecords = list;
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // Save Information (kahit hindi kumpleto ang fill-up)
+        const formEl = document.getElementById("membershipForm");
+
+        formEl.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const record = {};
+
+            formData.forEach((value, key) => {
+                if (key === "position") {
+                    if (!record[key]) record[key] = [];
+                    record[key].push(value);
+                } else {
+                    record[key] = value;
+                }
+            });
+
+            if (!record.recordId) record.recordId = "REC-" + Date.now();
+            record.photoBase64 = currentPhotoBase64;
+            record.signatureBase64 = canvas.toDataURL("image/png");
+
+            let records = getRecords();
+            const existingIndex = records.findIndex(r => r.recordId === record.recordId);
+
+            if (existingIndex > -1) {
+                records[existingIndex] = record;
+            } else {
+                records.push(record);
+            }
+
+            const savedToStorage = saveRecordsList(records);
+            updateSavedTable();
+
+            const fullName = ((record.firstName || "") + " " + (record.lastName || "")).trim() || "Incomplete Entry";
+            if (savedToStorage) {
+                alert("✅ Saved successfully: " + fullName);
+            } else {
+                alert("⚠️ Saved temporarily in session: " + fullName + " (Use Export CSV to keep a file copy).");
+            }
+        });
+
+        function toggleSavedList() {
+            const panel = document.getElementById("savedPanel");
+            panel.style.display = panel.style.display === "none" ? "block" : "none";
+            updateSavedTable();
+        }
+
+        function clearSearchFilters() {
+            const searchEl = document.getElementById("searchMemberInput");
+            const areaEl = document.getElementById("filterAreaSelect");
+            if (searchEl) searchEl.value = "";
+            if (areaEl) areaEl.value = "";
+            updateSavedTable();
+        }
+
+        function updateSavedTable() {
+            const records = getRecords();
+            document.getElementById("savedCount").textContent = records.length;
+            const tbody = document.getElementById("savedTableBody");
+            tbody.innerHTML = "";
+
+            const searchTerm = (document.getElementById("searchMemberInput")?.value || "").trim().toLowerCase();
+            const selectedArea = (document.getElementById("filterAreaSelect")?.value || "").trim().toUpperCase();
+
+            const filteredRecords = records.filter((rec) => {
+                const matchesArea = !selectedArea || (rec.area || "").toUpperCase() === selectedArea;
+                if (!matchesArea) return false;
+
+                if (!searchTerm) return true;
+
+                const searchableText = [
+                    rec.firstName,
+                    rec.middleName,
+                    rec.lastName,
+                    rec.suffix,
+                    rec.giftName,
+                    rec.mcName,
+                    rec.mcMunicipality,
+                    rec.mcProvince,
+                    rec.chapterWelcomed,
+                    rec.mobileNo,
+                    rec.region,
+                    rec.dateFiled,
+                    rec.rollNumber,
+                    rec.idNo
+                ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .toLowerCase();
+
+                return searchableText.includes(searchTerm);
+            });
+
+            if (filteredRecords.length === 0) {
+                const msg = records.length === 0
+                    ? "No saved records yet."
+                    : "No matching record found.";
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">${msg}</td></tr>`;
+                return;
+            }
+
+            filteredRecords.forEach((rec) => {
+                const fullName = [rec.firstName, rec.middleName, rec.lastName, rec.suffix].filter(Boolean).join(" ");
+                const nameDisplay = fullName
+                    ? `${rec.lastName || ""}, ${rec.firstName || ""} ${rec.middleName || ""}`.trim()
+                    : "(No Name Entered)";
+
+                const chapterDisplay = rec.mcName || rec.chapterWelcomed || "-";
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${rec.dateFiled || "-"}</td>
+                    <td>
+                        <strong>${nameDisplay}</strong>
+                        ${rec.giftName ? `<br><small style="color:#666;">Giftname: ${rec.giftName}</small>` : ""}
+                    </td>
+                    <td>${chapterDisplay}</td>
+                    <td>
+                        <button type="button" onclick="loadRecord('${rec.recordId}')" class="btn-primary btn-sm">Open</button>
+                        <button type="button" onclick="deleteRecord('${rec.recordId}')" class="btn-danger btn-sm">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function loadRecord(id) {
+            const records = getRecords();
+            const rec = records.find(r => r.recordId === id);
+            if (!rec) return;
+
+            formEl.reset();
+            clearSignature();
+
+            Object.keys(rec).forEach(key => {
+                if (key === "area" || key === "gender" || key === "bloodType") {
+                    const radio = formEl.querySelector(`input[name="${key}"][value="${rec[key]}"]`);
+                    if (radio) radio.checked = true;
+                } else if (key === "position" && Array.isArray(rec[key])) {
+                    rec[key].forEach(pos => {
+                        const cb = formEl.querySelector(`input[name="position"][value="${pos}"]`);
+                        if (cb) cb.checked = true;
+                    });
+                } else if (formEl.elements[key]) {
+                    formEl.elements[key].value = rec[key];
+                }
+            });
+
+            const img = document.getElementById("photoPreview");
+            const placeholder = document.getElementById("photoPlaceholder");
+            if (rec.photoBase64) {
+                currentPhotoBase64 = rec.photoBase64;
+                img.src = rec.photoBase64;
+                img.style.display = "block";
+                placeholder.style.display = "none";
+            } else {
+                currentPhotoBase64 = "";
+                img.style.display = "none";
+                placeholder.style.display = "block";
+            }
+
+            if (rec.signatureBase64) {
+                const sigImg = new Image();
+                sigImg.onload = function() { ctx.drawImage(sigImg, 0, 0); };
+                sigImg.src = rec.signatureBase64;
+            }
+
+            document.getElementById("savedPanel").style.display = "none";
+            goToPage(1);
+        }
+
+        function deleteRecord(id) {
+            if (!confirm("Delete this record?")) return;
+            let records = getRecords().filter(r => r.recordId !== id);
+            saveRecordsList(records);
+            updateSavedTable();
+        }
+
+        function resetForm() {
+            formEl.reset();
+            document.getElementById("recordId").value = "";
+            clearSignature();
+            currentPhotoBase64 = "";
+            document.getElementById("photoPreview").style.display = "none";
+            document.getElementById("photoPlaceholder").style.display = "block";
+            setDefaultDate();
+            goToPage(1);
+        }
+
+        function exportToCSV() {
+            const records = getRecords();
+            if (records.length === 0) return alert("No saved records to export.");
+
+            const headers = Object.keys(records[0]).filter(k => k !== "photoBase64" && k !== "signatureBase64");
+            const csvRows = [headers.join(",")];
+
+            records.forEach(rec => {
+                const values = headers.map(header => {
+                    let val = rec[header];
+                    if (Array.isArray(val)) val = val.join(" | ");
+                    val = (val || "").toString().replace(/"/g, '""');
+                    return `"${val}"`;
+                });
+                csvRows.push(values.join(","));
+            });
+
+            const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "AKRHO_Membership_Records.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
